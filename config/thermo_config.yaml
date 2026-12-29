@@ -1,0 +1,33 @@
+# NASA Glenn 7-Coefficient Polynomial & Aerothermal Parameters
+air:
+  R: 0.28705 # kJ/kg.K
+  T_ref: 298.15 # K
+  p_ref: 1.01325 # bar
+  # Gordon & McBride (1994) / NASA RP-1311 (300K - 1000K)
+  coeffs:
+    a1: 3.56839620e+00
+    a2: -6.78729429e-04
+    a3: 1.55371476e-06
+    a4: -3.29937060e-12
+    a5: -4.66395387e-13
+    a6: -1.06234659e+03
+    a7: 3.71582965e+00
+
+combustion:
+  fuel_lhv: 43100.0 # Natural gas Lower Heating Value [kJ/kg]
+  stoich_far: 0.058 # Stoichiometric fuel-to-air ratio for natural gas
+  eta_comb_base: 0.99
+  delta_p_comb_pct: 0.035 # 3.5% combustor total pressure loss
+
+baseline_components:
+  mtt_enertwin:
+    p_elec_nominal: 3.0 # kWe
+    n_nominal: 240000 # RPM
+    m_dot_air_nominal: 0.022 # kg/s
+    pr_nominal: 3.25
+    eta_c_base: 0.745
+    eta_t_base: 0.825
+    eps_rec_base: 0.880
+    eta_mech: 0.980
+    eta_gen: 0.930
+    diffuser_area_ratio: 1.045 # Ps3 -> Pt3 dynamic head recovery

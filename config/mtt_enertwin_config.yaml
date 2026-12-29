@@ -1,0 +1,67 @@
+# MTT EnerTwin (3 kWe) Aerothermal Specification & Profile Configuration
+
+engine:
+  name: "MTT EnerTwin"
+  type: "Single-Shaft Recuperated Micro Gas Turbine"
+  class: "3 kWe Microturbine"
+  manufacturer: "Micro Turbine Technology (MTT) B.V."
+  rated_power_kWe: 3.0
+  rated_speed_rpm: 240000.0
+  rated_air_mass_flow_kgs: 0.0535
+  rated_pressure_ratio: 3.05
+  rated_tit_K: 1330.0
+  rated_egt_K: 1095.2
+  rated_stack_temp_K: 537.3
+  rated_fuel_flow_kgs: 0.00055
+  compressor_efficiency_nominal: 0.745
+  turbine_efficiency_nominal: 0.825
+  recuperator_effectiveness_nominal: 0.880
+  combustor_efficiency_nominal: 0.990
+  mechanical_efficiency_nominal: 0.980
+  generator_efficiency_nominal: 0.930
+
+geometry:
+  throat_area_m2: 0.000175 # Calibrated NGV throat area [m^2]
+  diffuser_recovery: 1.045 # Static to total pressure recovery ratio
+
+bearing_loss:
+  ploss_nominal_kW: 4.65 # Parasitic dissipation at rated speed
+  ploss_exponent: 2.8 # Speed exponent (foil bearing and aerodynamic windage)
+  rated_speed_rpm: 240000.0
+
+capacity_map:
+  speed_exp: 1.25
+  pr_exp: 0.35
+  m_dot_nom: 0.054
+  pr_nom: 3.05
+  speed_nom: 240000.0
+
+latent_anchors:
+  base: [1300.0, 2.5, 0.050] # [Tt4_base, Pt4_base, m_dot_a_base]
+  spans: [300.0, 1.5, 0.035] # [Tt4_span, Pt4_span, m_dot_a_span]
+
+operating_bounds:
+  tit_min_K: 900.0
+  tit_max_K: 1500.0
+  pt4_min_bar: 0.65
+  pt4_max_bar: 4.5
+  m_dot_min_kgs: 0.010
+  m_dot_max_kgs: 0.090
+
+reference_scales:
+  Pt: 1.01325 # bar
+  Ps: 1.01325 # bar
+  Tt: 288.15 # K
+  N: 240000.0 # RPM
+  Wf: 0.00055 # kg/s
+  Pelec: 3.0 # kW
+  Tt4: 1330.0 # K
+  Pt4: 2.85 # bar
+  W_air: 0.0535 # kg/s
+
+ac_thresholds:
+  ac01_mass_closure: 0.001 # < 0.1% relative error
+  ac02_power_closure_kW: 0.015 # < 15 W absolute shaft error
+  ac03_tit_mae_K: 8.0 # < 8 K mean absolute error
+  ac03_tit_max_K: 15.0 # < 15 K peak error
+  ac04_crosstalk_max: 0.008 # < 0.8% cross-contamination

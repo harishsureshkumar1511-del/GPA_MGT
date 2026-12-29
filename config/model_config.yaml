@@ -1,0 +1,30 @@
+# Dual-Head PINN-DAE Architecture Configuration
+network:
+  input_dim: 7 # [Pt1, Tt1, N, Ps3, Tt3, Tt5, Wf]
+  trunk:
+    hidden_dims: [128, 128, 128, 128]
+    activation: "SiLU"
+    use_layer_norm: true
+    dropout: 0.0
+  head_latent:
+    hidden_dims: [64]
+    output_dim: 3 # [Tt4 (TIT), Pt4, m_dot_a]
+    output_activation: "Linear"
+  head_health:
+    hidden_dims: [64]
+    output_dim: 4 # [Delta_eta_c, Delta_Gamma_c, Delta_eta_t, Delta_eps_rec]
+    output_activation: "Tanh"
+    scaling_factors: [0.15, 0.10, 0.10, 0.15] # Physical degradation bounds
+
+training:
+  batch_size: 256
+  learning_rate_adamw: 1.0e-3
+  weight_decay: 1.0e-5
+  lbfgs_lr: 1.0
+  lbfgs_max_iter: 20
+  epochs_phase1_adamw: 150
+  epochs_phase2_lbfgs: 50
+  annealing:
+    enabled: true
+    beta: 0.9
+    epsilon: 1.0e-6

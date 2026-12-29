@@ -1,0 +1,18 @@
+# Latin Hypercube Operational & Health Degradation Bounds
+operational_envelope:
+  ambient_temperature_K: [263.15, 313.15] # -10 C to +40 C
+  ambient_pressure_bar: [0.950, 1.040]
+  shaft_speed_RPM: [180000, 240000] # 75% to 100% of 240k RPM
+  electric_load_kWe: [1.0, 3.2]
+
+degradation_ranges:
+  delta_eta_c: [-0.08, 0.00] # Compressor fouling: up to -8% efficiency
+  delta_Gamma_c: [-0.06, 0.00] # Compressor fouling: up to -6% flow capacity
+  delta_eta_t: [-0.06, 0.00] # Turbine erosion: up to -6% efficiency
+  delta_A4: [0.00, 0.04] # Turbine throat opening: up to +4% area
+  delta_eps_rec: [-0.10, 0.00] # Recuperator fouling/leakage: up to -10% effectiveness
+
+dataset_sizes:
+  train_samples: 20000
+  test_samples: 5000
+  noise_stdev_pct: 0.0075 # 0.75% Gaussian sensor measurement noise

@@ -1,0 +1,68 @@
+# Capstone C200 (200 kWe) Aerothermal Specification & Profile Configuration
+# Primary Sources: U.S. DOE/Capstone Final Report #DE-FC26-00CH11058 (AMTS p. 12, p. 100, p. 108, p. 163), C200S OEM Datasheet
+
+engine:
+  name: "Capstone C200"
+  type: "Single-Shaft Air-Bearing Recuperated Micro Gas Turbine"
+  class: "200 kWe Microturbine"
+  manufacturer: "Capstone Turbine Corporation"
+  rated_power_kWe: 200.0
+  rated_speed_rpm: 60000.0 # DOE AMTS design speed (p. 12, p. 100, p. 108)
+  rated_air_mass_flow_kgs: 1.300
+  rated_pressure_ratio: 4.20
+  rated_tit_K: 1225.0 # 1750 F (1227.6 K AMTS MD)
+  rated_egt_K: 913.7 # 1185 F AMTS
+  rated_stack_temp_K: 553.15 # 280 C OEM exhaust (536 K MD)
+  rated_fuel_flow_kgs: 0.01272
+  compressor_efficiency_nominal: 0.810
+  turbine_efficiency_nominal: 0.862
+  recuperator_effectiveness_nominal: 0.910 # 0.90 design / 0.915 MD
+  combustor_efficiency_nominal: 0.990
+  mechanical_efficiency_nominal: 0.985
+  generator_efficiency_nominal: 0.965 # DOE AMTS p. 108 (3.75 kW full-load gen loss)
+
+geometry:
+  throat_area_m2: 0.002874 # Calibrated NGV choking throat area [m^2]
+  diffuser_recovery: 1.045
+
+bearing_loss:
+  ploss_nominal_kW: 3.75 # DOE AMTS p. 108 generator + windage nominal loss [kW]
+  ploss_exponent: 2.0
+  rated_speed_rpm: 60000.0
+
+capacity_map:
+  speed_exp: 1.25
+  pr_exp: 0.35
+  m_dot_nom: 1.300
+  pr_nom: 4.20
+  speed_nom: 60000.0
+
+latent_anchors:
+  base: [1180.0, 3.6, 1.15] # [Tt4_base, Pt4_base, m_dot_a_base]
+  spans: [230.0, 1.8, 0.50] # Covers part-load (~0.65 kg/s) to rated (~1.45 kg/s)
+
+operating_bounds:
+  tit_min_K: 850.0
+  tit_max_K: 1500.0
+  pt4_min_bar: 0.65
+  pt4_max_bar: 5.5
+  m_dot_min_kgs: 0.30
+  m_dot_max_kgs: 2.00
+
+reference_scales:
+  Pt: 1.01325
+  Ps: 1.01325
+  Tt: 288.15
+  N: 60000.0
+  Wf: 0.01272
+  Pelec: 200.0
+  Tt4: 1225.0
+  Pt4: 4.004
+  W_air: 1.300
+
+ac_thresholds:
+  ac01_mass_closure: 0.001
+  ac02_power_closure_kW: 0.250
+  ac03_tit_mae_K: 8.0
+  ac03_tit_max_K: 15.0
+  ac04_crosstalk_max: 0.008

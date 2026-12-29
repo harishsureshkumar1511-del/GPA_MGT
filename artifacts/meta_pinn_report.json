@@ -1,0 +1,69 @@
+{
+  "target_engine": "capstone_c200",
+  "checkpoint": "artifacts/checkpoints/meta_pinn_init.pt",
+  "zero_shot": {
+    "latent_mape_pct": 6.11116886138916,
+    "health_mae": 0.012419062666594982
+  },
+  "few_shot": {
+    "8_shot": {
+      "latent_mape_pct": 6.753247261047363,
+      "health_mae": 0.015255088917911053,
+      "adapt_steps": 150
+    },
+    "16_shot": {
+      "latent_mape_pct": 4.304600715637207,
+      "health_mae": 0.009653092361986637,
+      "adapt_steps": 150
+    },
+    "32_shot": {
+      "latent_mape_pct": 3.1599886417388916,
+      "health_mae": 0.007596845738589764,
+      "adapt_steps": 150
+    }
+  },
+  "baseline_comparison": {
+    "8_shot": {
+      "meta_pinn": {
+        "latent_mape_pct": 6.753247261047363,
+        "health_mae": 0.015255088917911053
+      },
+      "direct_3kw_transfer": {
+        "latent_mape_pct": 6.792586326599121,
+        "health_mae": 0.013633768074214458
+      },
+      "from_scratch": {
+        "latent_mape_pct": 6.260229587554932,
+        "health_mae": 0.013677621260285378
+      }
+    },
+    "16_shot": {
+      "meta_pinn": {
+        "latent_mape_pct": 4.304600715637207,
+        "health_mae": 0.009653092361986637
+      },
+      "direct_3kw_transfer": {
+        "latent_mape_pct": 4.795555591583252,
+        "health_mae": 0.009355160407721996
+      },
+      "from_scratch": {
+        "latent_mape_pct": 5.508944988250732,
+        "health_mae": 0.01309115719050169
+      }
+    },
+    "32_shot": {
+      "meta_pinn": {
+        "latent_mape_pct": 3.1599886417388916,
+        "health_mae": 0.007596845738589764
+      },
+      "direct_3kw_transfer": {
+        "latent_mape_pct": 3.3286056518554688,
+        "health_mae": 0.008385812863707542
+      },
+      "from_scratch": {
+        "latent_mape_pct": 4.8640618324279785,
+        "health_mae": 0.011869942769408226
+      }
+    }
+  }
+}

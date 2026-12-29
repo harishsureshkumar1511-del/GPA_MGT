@@ -1,0 +1,16 @@
+Record_ID,Operating_Mode,Health_Status,Power_kW,True_TIT_K,Pred_TIT_K,TIT_Error_K,True_Wair_kgs,Pred_Wair_kgs,Wair_AbsErr_pct,AutoZero_d_eta_c_pct,AutoZero_d_Gamma_c_pct,AutoZero_d_eta_t_pct,AutoZero_d_eps_rec_pct,Alarm_Status,False_Alarm
+T100_001,Nominal_CHP,Healthy_Nominal,50.0,1223.15,1164.56,-58.59,0.55,0.6538,18.87,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_002,Nominal_CHP,Healthy_Nominal,60.0,1223.15,1170.66,-52.49,0.6,0.6622,10.36,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_003,Nominal_CHP,Healthy_Nominal,70.0,1223.15,1174.37,-48.78,0.65,0.6747,3.8,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_004,Nominal_CHP,Healthy_Nominal,80.0,1223.15,1175.42,-47.73,0.7,0.6898,1.45,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_005,Nominal_CHP,Healthy_Nominal,90.0,1223.15,1176.55,-46.6,0.75,0.7043,6.09,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_006,Nominal_CHP,Healthy_Nominal,95.0,1223.15,1177.86,-45.29,0.775,0.7106,8.31,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_007,Nominal_CHP,Healthy_Nominal,100.0,1223.15,1177.11,-46.04,0.8,0.7181,10.23,0.0,0.0,0.0,0.0,HEALTHY_NORMAL,NO
+T100_008,Field_Fouled,Compressor_Fouling_Degraded,70.0,1223.15,1131.69,-91.46,0.63,0.649,3.02,-0.38,-0.32,1.69,-0.41,HEALTHY_NORMAL,NO
+T100_009,Field_Fouled,Compressor_Fouling_Degraded,80.0,1223.15,1133.43,-89.72,0.679,0.6645,2.13,-0.64,-0.08,1.96,-0.95,WARNING_RECUP_LEAK,NO
+T100_010,Field_Fouled,Compressor_Fouling_Degraded,90.0,1223.15,1138.08,-85.07,0.728,0.6788,6.75,-1.41,0.29,2.69,-1.39,WARNING_GAS_PATH_ANOMALY,NO
+T100_011,Field_Fouled,Compressor_Fouling_Degraded,100.0,1223.15,1147.96,-75.19,0.776,0.6926,10.74,-2.95,0.66,3.66,-1.32,WARNING_GAS_PATH_ANOMALY,NO
+T100_012,Recuperator_Leakage,Recuperator_Degradation_Leak,70.0,1223.15,1093.09,-130.06,0.65,0.6797,4.57,-0.43,-0.66,3.77,-3.09,ALARM_RECUP_LEAK,NO
+T100_013,Recuperator_Leakage,Recuperator_Degradation_Leak,80.0,1223.15,1097.02,-126.13,0.7,0.6922,1.12,-0.94,-0.54,4.38,-3.75,ALARM_RECUP_LEAK,NO
+T100_014,Recuperator_Leakage,Recuperator_Degradation_Leak,90.0,1223.15,1103.69,-119.46,0.75,0.7025,6.34,-1.87,-0.39,5.02,-3.76,ALARM_RECUP_LEAK,NO
+T100_015,Recuperator_Leakage,Recuperator_Degradation_Leak,100.0,1223.15,1112.33,-110.82,0.8,0.7114,11.08,-3.26,-0.26,5.72,-3.18,ALARM_RECUP_LEAK,NO

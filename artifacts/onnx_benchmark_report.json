@@ -1,0 +1,21 @@
+{
+  "onnx_model_path": "E:\\MGT_PINN\\artifacts\\models\\capstone_c200_pinn.onnx",
+  "onnx_file_size_kb": 275.931640625,
+  "opset_version": 17,
+  "numerical_parity": {
+    "max_latent_diff": 4.76837158203125e-07,
+    "max_health_diff": 1.4901161193847656e-08,
+    "status": "PASS"
+  },
+  "latency_benchmark": {
+    "num_runs": 1000,
+    "mean_latency_ms": 0.8088699000581983,
+    "median_latency_ms": 0.1876500027719885,
+    "p95_latency_ms": 6.248319995575001,
+    "p99_latency_ms": 9.424040996018444,
+    "min_latency_ms": 0.1066999975591898,
+    "max_latency_ms": 16.876599998795427,
+    "throughput_hz": 1236.2927584869333,
+    "target_2ms_gate": "PASS"
+  }
+}

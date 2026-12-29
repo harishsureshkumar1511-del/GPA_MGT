@@ -1,0 +1,13 @@
+Engine_ID,Test_State,Health_Condition,Fouling_Index,Truth_TT4_K,Pred_TT4_K,Error_TT4_K,Truth_Rel_d_eta_c_pct,Raw_Pred_d_eta_c_pct,AutoZeroed_d_eta_c_pct,AutoZeroed_Recup_Leak_pct,Alarm_Status,False_Alarm
+Engine_12,Pass_Off_Baseline,Healthy,FI_0,1320.0,1513.75,193.75,0.0,-5.28,0.0,0.0,HEALTHY_NORMAL,NO
+Engine_12,Inbound_Field_Dirty,Compressor_Fouling,FI_2,1325.0,1499.03,174.03,-4.2,-4.7,0.58,-3.05,ALARM_RECUP_LEAK,NO
+Engine_10,Pass_Off_Baseline,Healthy,FI_0,1322.0,1488.69,166.69,0.0,-6.67,0.0,0.0,HEALTHY_NORMAL,NO
+Engine_10,Inbound_Field_Dirty,Compressor_Fouling,FI_3,1328.0,1408.13,80.13,-3.5,-4.98,1.69,-5.36,ALARM_RECUP_LEAK,NO
+Engine_25,Pass_Off_Baseline,Healthy,FI_0,1321.0,1501.03,180.03,0.0,-6.24,0.0,0.0,HEALTHY_NORMAL,NO
+Engine_25,Inbound_Field_Dirty,Compressor_Fouling,FI_2,1326.0,1466.75,140.75,-3.8,-4.9,1.34,-4.16,ALARM_RECUP_LEAK,NO
+ISA_Ref,Standard_Baseline,Nominal_Healthy,FI_0,1323.4,1333.6,10.2,0.0,-3.49,0.0,0.0,HEALTHY_NORMAL,NO
+Synthetic_FI_1,Simulated_Degradation_FI_1,Compressor_Fouling,FI_1,1323.4,1338.51,15.11,-1.88,-2.64,0.85,-1.06,WARNING_RECUP_LEAK,NO
+Synthetic_FI_2,Simulated_Degradation_FI_2,Compressor_Fouling,FI_2,1323.4,1353.57,30.17,-3.78,-2.18,1.31,-1.5,WARNING_RECUP_LEAK,NO
+Synthetic_FI_3,Simulated_Degradation_FI_3,Compressor_Fouling,FI_3,1323.4,1373.74,50.34,-5.66,-2.12,1.38,-1.44,WARNING_RECUP_LEAK,NO
+Synthetic_FI_4,Simulated_Degradation_FI_4,Compressor_Fouling,FI_4,1323.4,1396.6,73.2,-7.55,-2.06,1.43,-1.03,WARNING_RECUP_LEAK,NO
+Synthetic_FI_5,Simulated_Degradation_FI_5,Compressor_Fouling,FI_5,1323.4,1418.93,95.53,-9.42,-1.86,1.63,-0.35,HEALTHY_NORMAL,NO

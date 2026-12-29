@@ -1,0 +1,78 @@
+# Turbec T100 (100 kWe) Aerothermal Specification & Profile Configuration
+
+engine:
+  name: "Turbec T100"
+  type: "Single-Shaft Recuperated Micro Gas Turbine"
+  class: "100 kWe Industrial Microturbine"
+  manufacturer: "Turbec / Ansaldo Energia"
+  rated_power_kWe: 100.0
+  rated_speed_rpm: 70000.0
+  rated_air_mass_flow_kgs: 0.800
+  rated_pressure_ratio: 4.5
+  rated_tit_K: 1223.15 # 950 °C
+  rated_egt_K: 920.0 # Turbine exit gas temperature
+  rated_stack_temp_K: 545.0 # Recuperator exhaust to atmosphere
+  rated_fuel_flow_kgs: 0.00720 # Nominal fuel mass flow (natural gas / methane)
+  compressor_efficiency_nominal: 0.795
+  turbine_efficiency_nominal: 0.845
+  recuperator_effectiveness_nominal: 0.890
+  combustor_efficiency_nominal: 0.990
+  mechanical_efficiency_nominal: 0.980
+  generator_efficiency_nominal: 0.940
+
+geometry:
+  throat_area_m2: 0.001655 # Calibrated NGV throat area [m^2] (16.55 cm^2 for ~0.807 kg/s choking)
+  diffuser_recovery: 1.045 # Static to total pressure recovery ratio
+
+bearing_loss:
+  ploss_nominal_kW: 2.50 # Parasitic dissipation at rated speed (oil-lubricated high-speed bearings)
+  ploss_exponent: 2.0 # Quadratic speed exponent
+  rated_speed_rpm: 70000.0
+
+capacity_map:
+  speed_exp: 1.25
+  pr_exp: 0.35
+  m_dot_nom: 0.800
+  pr_nom: 4.50
+  speed_nom: 70000.0
+
+latent_anchors:
+  base: [1223.15, 3.80, 0.65] # [Tt4_base, Pt4_base, m_dot_a_base]
+  spans: [200.0, 1.50, 0.25] # [Tt4_span, Pt4_span, m_dot_a_span] -> m_dot_a in [0.40, 0.90] kg/s
+
+operating_bounds:
+  tit_min_K: 900.0
+  tit_max_K: 1500.0
+  pt4_min_bar: 0.65
+  pt4_max_bar: 5.5
+  m_dot_min_kgs: 0.10
+  m_dot_max_kgs: 1.10
+
+reference_scales:
+  Pt: 1.01325      # Ambient total pressure [bar]
+  Ps: 1.01325      # Reference static pressure [bar]
+  Tt: 288.15       # Ambient temperature [K]
+  N: 70000.0       # Rated shaft rotational speed [RPM]
+  Wf: 0.00720      # Rated fuel mass flow [kg/s]
+  Pelec: 100.0     # Rated net electrical output [kWe]
+  Tt4: 1223.15     # Unmeasured turbine inlet temperature (TIT) [K]
+  Pt4: 4.30        # Turbine inlet total pressure [bar]
+  W_air: 0.800     # Compressor air inlet mass flow [kg/s]
+
+ac_thresholds:
+  ac01_mass_closure: 0.001 # < 0.1% relative error
+  ac02_power_closure_kW: 0.150 # < 150 W absolute shaft error (0.15% of 100 kW)
+  ac03_tit_mae_K: 8.0 # < 8 K mean absolute error
+  ac03_tit_max_K: 15.0 # < 15 K peak error
+  ac04_crosstalk_max: 0.008 # < 0.8% cross-contamination
+
+transfer_learning:
+  pretrained_checkpoint: "artifacts/checkpoints/best_mgt_pinn.pt"
+  output_checkpoint: "artifacts/checkpoints/turbec_t100_transfer.pt"
+  freeze_trunk: true
+  epochs: 80
+  batch_size: 32
+  learning_rate: 4.0e-3
+  weight_decay: 1.0e-5
+  target_latent_mape_pct: 5.0
+  target_health_mae: 0.015

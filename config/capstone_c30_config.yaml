@@ -1,0 +1,68 @@
+# Capstone C30 (30 kWe) Aerothermal Specification & Profile Configuration
+# Primary Sources: U.S. DOE/Capstone Final Report #DE-FC26-00CH11058 (AMTS p. 8, p. 108), Capstone C30 OEM Datasheet
+
+engine:
+  name: "Capstone C30"
+  type: "Single-Shaft Air-Bearing Recuperated Micro Gas Turbine"
+  class: "30 kWe Microturbine"
+  manufacturer: "Capstone Turbine Corporation"
+  rated_power_kWe: 30.0
+  rated_speed_rpm: 96000.0
+  rated_air_mass_flow_kgs: 0.310
+  rated_pressure_ratio: 3.55
+  rated_tit_K: 1130.0 # ~1098-1173 K across AMTS/literature
+  rated_egt_K: 868.9 # ~1100 F (866.5 K AMTS)
+  rated_stack_temp_K: 548.15 # 275 C OEM exhaust
+  rated_fuel_flow_kgs: 0.00261
+  compressor_efficiency_nominal: 0.790
+  turbine_efficiency_nominal: 0.843
+  recuperator_effectiveness_nominal: 0.870
+  combustor_efficiency_nominal: 0.990
+  mechanical_efficiency_nominal: 0.985
+  generator_efficiency_nominal: 0.955 # DOE AMTS p. 108 (1.39 kW gen loss)
+
+geometry:
+  throat_area_m2: 0.000778 # Calibrated NGV choking throat area [m^2]
+  diffuser_recovery: 1.045
+
+bearing_loss:
+  ploss_nominal_kW: 1.50 # Air-foil bearing + inverter/cooling parasitic loss [kW]
+  ploss_exponent: 2.0
+  rated_speed_rpm: 96000.0
+
+capacity_map:
+  speed_exp: 1.25
+  pr_exp: 0.35
+  m_dot_nom: 0.310
+  pr_nom: 3.55
+  speed_nom: 96000.0
+
+latent_anchors:
+  base: [1100.0, 3.0, 0.27] # [Tt4_base, Pt4_base, m_dot_a_base]
+  spans: [220.0, 1.5, 0.14] # Covers part-load (~0.13 kg/s) to rated (~0.35 kg/s)
+
+operating_bounds:
+  tit_min_K: 850.0
+  tit_max_K: 1450.0
+  pt4_min_bar: 0.65
+  pt4_max_bar: 5.0
+  m_dot_min_kgs: 0.08
+  m_dot_max_kgs: 0.50
+
+reference_scales:
+  Pt: 1.01325
+  Ps: 1.01325
+  Tt: 288.15
+  N: 96000.0
+  Wf: 0.00261
+  Pelec: 30.0
+  Tt4: 1130.0
+  Pt4: 3.385
+  W_air: 0.310
+
+ac_thresholds:
+  ac01_mass_closure: 0.001
+  ac02_power_closure_kW: 0.060
+  ac03_tit_mae_K: 8.0
+  ac03_tit_max_K: 15.0
+  ac04_crosstalk_max: 0.008

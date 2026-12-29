@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGT PINN-DAE // Local Diagnostics Studio</title>
+  <style>
+    :root {
+      --bg: #0B0E14;
+      --surface: #151A24;
+      --surface-2: #1C2331;
+      --border: #263042;
+      --sand: #F4EFE6;
+      --muted: #8E9BAE;
+      --mint: #00F5A0;
+      --terracotta: #FF5A36;
+      --amber: #FFB84D;
+      --cyan: #38BDF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--sand);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .mono { font-family: 'Cascadia Code', 'Consolas', monospace; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .brand span { color: var(--terracotta); }
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 16px;
+    }
+    .dropzone.dragover, .dropzone:hover {
+      border-color: var(--mint);
+      background: rgba(0, 245, 160, 0.04);
+    }
+    .dropzone strong { color: var(--mint); display: block; margin-bottom: 4px; }
+    .dropzone small { color: var(--muted); font-size: 0.8rem; }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+    select, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--sand);
+      font-size: 0.9rem;
+    }
+    button.primary {
+      margin-top: 18px;
+      background: var(--terracotta);
+      border: none;
+      color: #0B0E14;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    button.primary:hover { opacity: 0.92; }
+    button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .kpi .val.mint { color: var(--mint); }
+    .kpi .val.terra { color: var(--terracotta); }
+    .chart-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 460px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      position: sticky;
+      top: 0;
+      font-weight: 600;
+    }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .pill.healthy { background: rgba(0, 245, 160, 0.14); color: var(--mint); }
+    .pill.warn { background: rgba(255, 184, 77, 0.16); color: var(--amber); }
+    .pill.alarm { background: rgba(255, 90, 54, 0.18); color: var(--terracotta); }
+    #statusMsg { margin-top: 10px; font-size: 0.82rem; color: var(--cyan); min-height: 20px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MGT <span>PINN-DAE</span> // LOCAL DIAGNOSTICS</h1>
+    </div>
+    <div class="badge mono">OFFLINE ENGINE READY</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Input &amp; Configuration</h2>
+      <div class="dropzone" id="dropzone">
+        <strong id="fileLabel">Drop any CSV file here</strong>
+        <small>or click to browse anywhere on your PC</small>
+        <input type="file" id="fileInput" accept=".csv" hidden />
+      </div>
+
+      <label for="engineProfile">Engine Profile</label>
+      <select id="engineProfile">
+        <option value="turbec_t100">Turbec T100 (100 kWe)</option>
+        <option value="mtt_enertwin">MTT EnerTwin (3 kWe)</option>
+        <option value="capstone_c30">Capstone C30 (30 kWe)</option>
+        <option value="capstone_c65">Capstone C65 (65 kWe)</option>
+        <option value="capstone_c200">Capstone C200 (200 kWe)</option>
+      </select>
+
+      <label for="checkpoint">Model Checkpoint</label>
+      <select id="checkpoint">
+        <option value="artifacts/checkpoints/best_mgt_pinn.pt">PINN-DAE (best_mgt_pinn.pt)</option>
+        <option value="artifacts/ablation_mlp/checkpoints/best_mgt_pinn.pt">Pure MLP Ablation (ablation_mlp)</option>
+        <option value="artifacts/checkpoints/meta_pinn_init.pt">Meta-PINN Init (meta_pinn_init.pt)</option>
+      </select>
+
+      <label for="fuelMode">Fuel Normalization</label>
+      <select id="fuelMode">
+        <option value="lhv">LHV-Consistent (Natural Gas)</option>
+        <option value="raw">Raw Mass Flow (kg/s)</option>
+      </select>
+
+      <button class="primary" id="runBtn" disabled>RUN PINN ANALYSIS</button>
+      <button class="secondary" id="downloadBtn" style="display:none;">DOWNLOAD RESULTS CSV</button>
+      <div id="statusMsg" class="mono"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Telemetry &amp; Fault Isolation Analysis</h2>
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi"><div class="label">Rows Evaluated</div><div class="val mono" id="kRows">—</div></div>
+        <div class="kpi"><div class="label">Inference Time</div><div class="val mono mint" id="kTime">—</div></div>
+        <div class="kpi"><div class="label">Mean |TIT Error|</div><div class="val mono" id="kTit">—</div></div>
+        <div class="kpi"><div class="label">Mean W_air MAPE</div><div class="val mono" id="kWair">—</div></div>
+        <div class="kpi"><div class="label">Alarms / Warnings</div><div class="val mono terra" id="kAlarms">—</div></div>
+      </div>
+
+      <div class="chart-box">
+        <div class="label" style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;">HEALTH DEGRADATION PROFILE (Δη_c vs Δε_rec %)</div>
+        <svg id="chartSvg" width="100%" height="160" viewBox="0 0 800 160" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead><tr><th>Row</th><th>Status</th><th>Pred TIT (K)</th><th>Pred W_air (kg/s)</th><th>Δη_c (%)</th><th>Δε_rec (%)</th></tr></thead>
+          <tbody><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:24px;">Upload a CSV and click RUN PINN ANALYSIS.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let csvText = "";
+    let fileName = "";
+    let lastCsvOutput = "";
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileLabel = document.getElementById("fileLabel");
+    const runBtn = document.getElementById("runBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) loadFile(fileInput.files[0]);
+    });
+
+    function loadFile(file) {
+      fileName = file.name;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        csvText = e.target.result;
+        fileLabel.textContent = `${fileName} (${(file.size / 1024).toFixed(1)} KB)`;
+        runBtn.disabled = false;
+        statusMsg.textContent = "CSV loaded. Ready to run.";
+      };
+      reader.readAsText(file);
+    }
+
+    runBtn.addEventListener("click", async () => {
+      runBtn.disabled = true;
+      statusMsg.textContent = "Running PINN-DAE inference...";
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filename: fileName,
+            csv_text: csvText,
+            engine_profile: document.getElementById("engineProfile").value,
+            checkpoint: document.getElementById("checkpoint").value,
+            fuel_mode: document.getElementById("fuelMode").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Analysis failed");
+        renderResults(data);
+        statusMsg.textContent = "Analysis complete.";
+      } catch (err) {
+        statusMsg.textContent = `Error: ${err.message}`;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const blob = new Blob([lastCsvOutput], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pinn_results_${fileName || "output.csv"}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function renderResults(data) {
+      const s = data.summary;
+      document.getElementById("kRows").textContent = s.rows;
+      document.getElementById("kTime").textContent = `${s.latency_ms.toFixed(1)} ms`;
+      document.getElementById("kTit").textContent = s.mean_tit_err_k !== null ? `${s.mean_tit_err_k.toFixed(2)} K` : "N/A";
+      document.getElementById("kWair").textContent = s.mean_wair_mape_pct !== null ? `${s.mean_wair_mape_pct.toFixed(2)}%` : "N/A";
+      document.getElementById("kAlarms").textContent = `${s.alarms} / ${s.rows}`;
+
+      lastCsvOutput = data.csv_output;
+      downloadBtn.style.display = "block";
+
+      const tbody = document.querySelector("#resultsTable tbody");
+      tbody.innerHTML = "";
+      data.rows.forEach((r, idx) => {
+        const cls = r.Alarm_Status.includes("ALARM") ? "alarm" : r.Alarm_Status.includes("WARNING") ? "warn" : "healthy";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${r.Record_ID || idx + 1}</td>
+          <td><span class="pill ${cls}">${r.Alarm_Status}</span></td>
+          <td class="mono">${Number(r.Pred_TIT_K).toFixed(2)}</td>
+          <td class="mono">${Number(r.Pred_Wair_kgs).toFixed(4)}</td>
+          <td class="mono">${Number(r.d_eta_c_pct).toFixed(2)}%</td>
+          <td class="mono">${Number(r.d_eps_rec_pct).toFixed(2)}%</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderChart(data.rows);
+    }
+
+    function renderChart(rows) {
+      const svg = document.getElementById("chartSvg");
+      svg.innerHTML = "";
+      if (!rows.length) return;
+      const w = 800, h = 160, mid = 80;
+      const zero = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      zero.setAttribute("x1", 0); zero.setAttribute("x2", w);
+      zero.setAttribute("y1", mid); zero.setAttribute("y2", mid);
+      zero.setAttribute("stroke", "#263042"); zero.setAttribute("stroke-dasharray", "4 4");
+      svg.appendChild(zero);
+
+      const step = w / Math.max(rows.length, 1);
+      const bw = Math.max(4, Math.min(18, step * 0.35));
+      rows.forEach((r, i) => {
+        const x = i * step + step * 0.2;
+        const dc = Math.max(-10, Math.min(10, Number(r.d_eta_c_pct)));
+        const dr = Math.max(-10, Math.min(10, Number(r.d_eps_rec_pct)));
+
+        const rectC = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rectC.setAttribute("x", x);
+        rectC.setAttribute("y", dc >= 0 ? mid - dc * 7 : mid);
+        rectC.setAttribute("width", bw);
+        rectC.setAttribute("height", Math.abs(dc) * 7);
+        rectC.setAttribute("fill", "#00F5A0");
+        svg.appendChild(rectC);
+
+        const rectR = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rectR.setAttribute("x", x + bw + 2);
+        rectR.setAttribute("y", dr >= 0 ? mid - dr * 7 : mid);
+        rectR.setAttribute("width", bw);
+        rectR.setAttribute("height", Math.abs(dr) * 7);
+        rectR.setAttribute("fill", "#FF5A36");
+        svg.appendChild(rectR);
+      });
+    }
+  </script>
+</body>
+</html>

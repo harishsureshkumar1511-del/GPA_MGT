@@ -1,0 +1,17 @@
+{
+  "engine_source": "MTT EnerTwin (3 kWe)",
+  "engine_target": "Turbec T100 (100 kWe)",
+  "training_samples": 3942,
+  "test_samples": 986,
+  "frozen_trunk_params": 18304,
+  "trainable_head_params": 50759,
+  "initial_latent_mape_pct": 31.56078984660487,
+  "initial_health_mae": 0.03403224026964557,
+  "final_transferred_latent_mape_pct": 3.0750078232057634,
+  "final_transferred_health_mae": 0.0011020620792893873,
+  "stream_raw_health_mae": 0.0030239622574299574,
+  "stream_ema_filtered_health_mae": 0.002019704319536686,
+  "ema_alpha": 0.05,
+  "transfer_status": "PASS",
+  "training_time_seconds": 535.4604165554047
+}

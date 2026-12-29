@@ -1,0 +1,68 @@
+# Capstone C65 (65 kWe) Aerothermal Specification & Profile Configuration
+# Primary Sources: U.S. DOE/Capstone Final Report #DE-FC26-00CH11058 (C60 AMTS p. 8, p. 108), Capstone C65 OEM Datasheet
+
+engine:
+  name: "Capstone C65"
+  type: "Single-Shaft Air-Bearing Recuperated Micro Gas Turbine"
+  class: "65 kWe Microturbine"
+  manufacturer: "Capstone Turbine Corporation"
+  rated_power_kWe: 65.0
+  rated_speed_rpm: 96000.0
+  rated_air_mass_flow_kgs: 0.490
+  rated_pressure_ratio: 4.00
+  rated_tit_K: 1190.0 # ~1123-1203 K (C60 AMTS 1706 F / 1203 K)
+  rated_egt_K: 908.15 # 635 C OEM TET
+  rated_stack_temp_K: 582.15 # 309 C recuperated OEM exhaust
+  rated_fuel_flow_kgs: 0.00454
+  compressor_efficiency_nominal: 0.800
+  turbine_efficiency_nominal: 0.855
+  recuperator_effectiveness_nominal: 0.900
+  combustor_efficiency_nominal: 0.990
+  mechanical_efficiency_nominal: 0.985
+  generator_efficiency_nominal: 0.960 # DOE AMTS p. 108 (1.53 kW C60 gen loss)
+
+geometry:
+  throat_area_m2: 0.001120 # Calibrated NGV choking throat area [m^2]
+  diffuser_recovery: 1.045
+
+bearing_loss:
+  ploss_nominal_kW: 2.00 # Air-foil bearing + auxiliary/inverter parasitic loss [kW]
+  ploss_exponent: 2.0
+  rated_speed_rpm: 96000.0
+
+capacity_map:
+  speed_exp: 1.25
+  pr_exp: 0.35
+  m_dot_nom: 0.490
+  pr_nom: 4.00
+  speed_nom: 96000.0
+
+latent_anchors:
+  base: [1150.0, 3.4, 0.43] # [Tt4_base, Pt4_base, m_dot_a_base]
+  spans: [220.0, 1.6, 0.20] # Covers part-load (~0.23 kg/s) to rated (~0.55 kg/s)
+
+operating_bounds:
+  tit_min_K: 850.0
+  tit_max_K: 1480.0
+  pt4_min_bar: 0.65
+  pt4_max_bar: 5.5
+  m_dot_min_kgs: 0.12
+  m_dot_max_kgs: 0.80
+
+reference_scales:
+  Pt: 1.01325
+  Ps: 1.01325
+  Tt: 288.15
+  N: 96000.0
+  Wf: 0.00454
+  Pelec: 65.0
+  Tt4: 1190.0
+  Pt4: 3.814
+  W_air: 0.490
+
+ac_thresholds:
+  ac01_mass_closure: 0.001
+  ac02_power_closure_kW: 0.100
+  ac03_tit_mae_K: 8.0
+  ac03_tit_max_K: 15.0
+  ac04_crosstalk_max: 0.008

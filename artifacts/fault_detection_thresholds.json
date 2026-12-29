@@ -1,0 +1,56 @@
+{
+  "Meas_Pt1": {
+    "baseline_mean": 0.9894334043945313,
+    "baseline_std": 0.02182692471700388,
+    "alert_lo_3sig": 0.9239526302435197,
+    "alert_hi_3sig": 1.054914178545543
+  },
+  "Meas_Tt1": {
+    "baseline_mean": 287.02655190634016,
+    "baseline_std": 7.42166784355794,
+    "alert_lo_3sig": 264.76154837566634,
+    "alert_hi_3sig": 309.291555437014
+  },
+  "Meas_N": {
+    "baseline_mean": 214578.45216141827,
+    "baseline_std": 14414.14803668685,
+    "alert_lo_3sig": 171336.00805135773,
+    "alert_hi_3sig": 257820.89627147882
+  },
+  "Meas_Ps3": {
+    "baseline_mean": 2.363542622274339,
+    "baseline_std": 0.22745292320196062,
+    "alert_lo_3sig": 1.681183852668457,
+    "alert_hi_3sig": 3.045901391880221
+  },
+  "Meas_Tt3": {
+    "baseline_mean": 403.5235121307392,
+    "baseline_std": 13.977225864836686,
+    "alert_lo_3sig": 361.59183453622916,
+    "alert_hi_3sig": 445.4551897252493
+  },
+  "Meas_Tt5": {
+    "baseline_mean": 1166.0661929368089,
+    "baseline_std": 41.24896701840876,
+    "alert_lo_3sig": 1042.3192918815826,
+    "alert_hi_3sig": 1289.8130939920352
+  },
+  "Meas_Wf": {
+    "baseline_mean": 0.0004299463034855769,
+    "baseline_std": 4.987660218664504e-05,
+    "alert_lo_3sig": 0.00028031649692564177,
+    "alert_hi_3sig": 0.000579576110045512
+  },
+  "Meas_Tt6": {
+    "baseline_mean": 542.6548928472055,
+    "baseline_std": 15.498350576619114,
+    "alert_lo_3sig": 496.15984111734815,
+    "alert_hi_3sig": 589.1499445770628
+  },
+  "Meas_Pelec": {
+    "baseline_mean": 1.9896681912740384,
+    "baseline_std": 0.5981872511091014,
+    "alert_lo_3sig": 0.195106437946734,
+    "alert_hi_3sig": 3.7842299446013428
+  }
+}
