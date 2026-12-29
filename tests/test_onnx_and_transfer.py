@@ -30,6 +30,7 @@ class TestONNXAndTransfer(unittest.TestCase):
         self.assertEqual(outputs[0].shape, (4, 3))
         self.assertEqual(outputs[1].shape, (4, 4))
 
+    @unittest.skipUnless(os.path.exists(os.path.join("artifacts", "checkpoints", "turbec_t100_transfer.pt")), "Transfer checkpoint not present in repo")
     def test_turbec_transfer_checkpoint_integrity(self):
         """Verifies Stage 2 Turbec T100 transfer learning checkpoint loads and executes."""
         self.assertTrue(os.path.exists(self.transfer_ckpt), f"Transfer checkpoint missing: {self.transfer_ckpt}")

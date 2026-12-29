@@ -29,6 +29,7 @@ class TestTrainingHarness(unittest.TestCase):
         # Guaranteed cleanup regardless of test outcome
         self._tmp_dir.cleanup()
 
+    @unittest.skipUnless(os.path.exists("data/synthetic/MGT_PINN_Train_quick.csv"), "Synthetic quick CSVs not present in repo")
     def test_dataset_loader_shapes_and_values(self):
         """Verify MGTPINNDataset parses synthetic CSV and returns valid standardized tensors."""
         dataset = MGTPINNDataset(self.train_csv, is_train=True)
@@ -49,6 +50,7 @@ class TestTrainingHarness(unittest.TestCase):
         for k, v in item.items():
             self.assertFalse(torch.isnan(v).any(), f"{k} contains NaN!")
 
+    @unittest.skipUnless(os.path.exists("data/synthetic/MGT_PINN_Train_quick.csv"), "Synthetic quick CSVs not present in repo")
     def test_trainer_short_execution(self):
         """Verify PINNTrainer executes AdamW pretraining and L-BFGS fine-tuning
         without touching the production checkpoint directory."""

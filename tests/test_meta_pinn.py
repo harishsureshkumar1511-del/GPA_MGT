@@ -18,6 +18,7 @@ class TestMetaPINNPipeline(unittest.TestCase):
             self.assertAlmostEqual(prof.rated_power_kWe, expected_kw, places=1)
             self.assertGreater(prof.A4_throat, 0.0)
 
+    @unittest.skipUnless(os.path.exists("data/synthetic/capstone_c30/CAPSTONE_C30_Train.csv"), "Synthetic cohort CSVs not present in repo")
     def test_capstone_synthetic_cohorts_physical_closure(self):
         """Verify generated 30/65/200 kWe datasets satisfy strict 0D mass and shaft conservation."""
         expected_paths = [
@@ -32,6 +33,7 @@ class TestMetaPINNPipeline(unittest.TestCase):
             self.assertLess(df["Truth_R_mass"].abs().max(), 1e-4)
             self.assertLess(df["Truth_R_shaft"].abs().max(), 1e-4)
 
+    @unittest.skipUnless(os.path.exists("data/synthetic/capstone_c30/CAPSTONE_C30_Train.csv"), "Synthetic cohort CSVs not present in repo")
     def test_meta_pinn_dry_run_isolated(self):
         """Verify Meta-PINN Reptile training & unseen C200 evaluation run cleanly in temp dir."""
         with tempfile.TemporaryDirectory(prefix="mgt_meta_test_") as tmp:

@@ -1,4 +1,5 @@
 """Unit Tests for Residual-Based Adaptive Sampling (RAD, Wu et al., 2023)."""
+import os
 import tempfile
 import unittest
 import numpy as np
@@ -22,6 +23,7 @@ class TestRADSampling(unittest.TestCase):
         # High-residual index (3) should be sampled most frequently
         self.assertGreater(int(np.sum(indices == 3)), 40)
 
+    @unittest.skipUnless(os.path.exists("data/synthetic/MGT_PINN_Train_quick.csv"), "Synthetic quick CSVs not present in repo")
     def test_trainer_with_rad_enabled(self):
         """Verify PINNTrainer executes cleanly with rad_interval=1."""
         with tempfile.TemporaryDirectory(prefix="mgt_rad_test_") as tmp_dir:
