@@ -5,13 +5,15 @@ Executes the full test suite and verifies thermodynamic & residual consistency.
 Can be executed standalone or automatically triggered via Git pre-commit hooks.
 """
 
+import os
 import sys
 import time
 import unittest
 from pathlib import Path
 
-# Add project root to path
+# Add project root to path and ensure working directory is project root
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+os.chdir(PROJECT_ROOT)
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
