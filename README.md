@@ -49,6 +49,20 @@ Configured via YAML files in `config/`:
 
 ---
 
+## MGT vs. Conventional Industrial GT: Technical & Parameter Differences
+Developing Gas Path Analysis (GPA) for Micro Gas Turbines (MGT) requires fundamentally different physics modeling and parameter scaling than conventional large-scale industrial/aero Gas Turbines (GT):
+
+| Technical Dimension | Conventional Industrial / Aero GT | Micro Gas Turbine (MGT) — This Repo | Impact on PINN & GPA Formulation |
+| :--- | :--- | :--- | :--- |
+| **Power & Mass Flow** | 1 MW – 400+ MW; high mass flow | 3 kWe – 200 kWe; very low mass flow | Higher surface-to-volume ratio; heat transfer & tip-clearance losses are non-negligible. |
+| **Cycle Architecture** | Simple or intercooled/reheat Brayton | **Recuperated Brayton** (air-to-gas heat exchanger) | Strong thermal coupling between turbine exhaust ($T_5$) and combustor inlet; recuperator leakage mimics compressor fouling without decoupling. |
+| **Pressure Ratio ($PR$)** | 15 : 1 to 35 : 1 | **3.0 : 1 to 4.5 : 1** | Lower $PR$ makes cycle efficiency highly sensitive to recuperator effectiveness and pressure drops. |
+| **Shaft Speed ($N$)** | 3,000 – 15,000 RPM | **60,000 – 240,000 RPM** | High-speed rotor dynamics require explicit mechanical parasitic dissipation in the shaft residual (`R_shaft`). |
+| **Sensor Suite** | Rich instrumentation (multi-stage $P, T$, vibration) | **Sparse, low-cost sensors** ($T_1, P_1, N, W_f, T_3, P_3, T_5, P_{elec}$) | $T_{T4}$ (Turbine Inlet Temp) is unmeasured; PINN must infer latent $T_{T4}$ via First/Second Law closure. |
+| **Thermodynamics** | Often approximated with constant $c_p$ in simple 0D models | **Variable $c_p(T)$ via NASA 7-term polynomials** | Rejects constant-$c_p$ fallacy (>15% $c_p$ variation across operating span) with $C^0$ continuity at 1000 K. |
+
+---
+
 ## Architecture & Physics Formulation
 1. **Observable Inputs ($z \in \mathbb{R}^9$):** Ambient conditions ($T_1, P_1$), shaft speed ($N$), fuel flow ($W_f$), compressor discharge ($T_3, P_3$), turbine exhaust ($T_5$), and electrical power ($P_{elec}$).
 2. **Trunk Network (`src/models/trunk.py`):** Shared 128-dim feature extractor.
